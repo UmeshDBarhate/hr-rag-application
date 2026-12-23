@@ -1,0 +1,24 @@
+{
+  "workspace-guardrails": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/pre_tool_guardrail.ps1",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/pre_invocation_guardrail.ps1",
+        "timeout": 10
+      }
+    ]
+  }
+}
